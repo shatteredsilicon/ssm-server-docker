@@ -1,10 +1,3 @@
-[ssm]
-name=SSM repo
-baseurl=https://dl.shatteredsilicon.net/_INSTALLREPO_/$releasever/RPMS/$basearch/
-gpgkey=https://dl.shatteredsilicon.net/_INSTALLREPO_/$releasever/RPM-GPG-KEY-SSM-EL$releasever
-gpgcheck=1
-enabled=0
-
 [ssm-9.5]
 name=SSM 9.5 repo
 baseurl=https://dl.shatteredsilicon.net/_INSTALLREPO_/9.5/RPMS/$basearch/
@@ -12,9 +5,9 @@ gpgkey=https://dl.shatteredsilicon.net/_INSTALLREPO_/9.5/RPM-GPG-KEY-SSM-EL$rele
 gpgcheck=1
 enabled=0
 
-[ssm-prometheus]
-name=SSM Prometheus 2.53 repo
-baseurl=https://dl.shatteredsilicon.net/_INSTALLREPO_/2.53/RPMS/$basearch/
-gpgkey=https://dl.shatteredsilicon.net/_INSTALLREPO_/$releasever/RPM-GPG-KEY-SSM-EL$releasever
+[ssm-tools]
+name=SSM tools repo
+baseurl=https://dl.shatteredsilicon.net/_TOOLSREPO_/RPMS/$basearch/
+gpgkey=https://dl.shatteredsilicon.net/_TOOLSREPO_/RPM-GPG-KEY-SS-TOOLS
 gpgcheck=1
 enabled=0

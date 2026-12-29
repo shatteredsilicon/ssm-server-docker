@@ -57,7 +57,7 @@
 
     - name: SSM                        | Install RPMs
       when: ansible_os_family == 'RedHat'
-      shell: microdnf -y --enablerepo ssm install --nodocs --noplugins --best {{ item }}
+      shell: microdnf -y install --nodocs --noplugins --best {{ item }}
       with_items:
         - nginx
         - consul
@@ -170,7 +170,7 @@
         path: /etc/grafana/grafana.ini
         section: plugins
         option: allow_loading_unsigned_plugins
-        value: ssm-app,ssm-add-instance-panel,ssm-qan-panel,ssm-qan-settings-panel,ssm-monitored-instances-panel,ssm-singlestat-panel,ssm-system-summary-panel,ssm-update-panel,ssm-filtertable-panel,ssm-blockmap-panel,ssm-rangestat-panel,ssm-text-panel
+        value: ssm-app,ssm-add-instance-panel,ssm-qan-panel,ssm-qan-settings-panel,ssm-monitored-instances-panel,ssm-singlestat-panel,ssm-system-summary-panel,ssm-update-panel,ssm-filtertable-panel,ssm-blockmap-panel,ssm-rangestat-panel,ssm-text-panel,ssm-sortable-repeat-rows-panel
 
     - name: Grafana                    | Set home dashboard
       when: not grafana_db.stat.exists
