@@ -29,7 +29,8 @@ COPY playbook-install.yml /opt/playbook-install.yml
 COPY playbook-init.yml /opt/playbook-init.yml
 
 RUN microdnf -y install --nodocs --noplugins --best ansible-core sqlite
-RUN ansible-galaxy collection install community.general community.mysql
+COPY ansible-requirements.yml /tmp/ansible-requirements.yml
+RUN ansible-galaxy collection install -r /tmp/ansible-requirements.yml --no-deps
 RUN ansible-playbook -vvv -i 'localhost,' -c local /opt/playbook-install.yml
 RUN ansible-playbook -vvv -i 'localhost,' -c local /opt/playbook-init.yml
 RUN microdnf -y remove ansible-core

@@ -84,14 +84,14 @@
         timeout: 60
 
     - name: qan-api                    | Import MySQL database
-      community.mysql.mysql_db:
+      ansible.mysql.mysql_db:
         login_unix_socket: /var/lib/mysql/mysql.sock
         name: ssm
         state: import
         target: /usr/share/ssm-qan-api/schema/ssm.sql
 
     - name: qan-api                    | Create MySQL user for Grafana
-      community.mysql.mysql_user:
+      ansible.mysql.mysql_user:
         login_unix_socket: /var/lib/mysql/mysql.sock
         name: grafana
         host: localhost
@@ -111,7 +111,7 @@
         - /srv/update
 
     - name: SSM                        | Delete the anonymous MySQL user
-      community.mysql.mysql_user:
+      ansible.mysql.mysql_user:
         login_unix_socket: /var/lib/mysql/mysql.sock
         name: ''
         host: buildkitsandbox
