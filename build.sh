@@ -22,13 +22,12 @@ build() {
     docker build --squash --no-cache --build-arg ssm_version=${VERSION} --build-arg install_repo="${INSTALLREPO}" --iidfile ${image_id_file} .
     local origin_image_id=$(cat ${image_id_file})
 
-    local origin_image_tar=${BUILDDIR}/ssm-server-image.tar
     local origin_image_dir=${BUILDDIR}/ssm-server-image
     local origin_cid=$(docker create ${origin_image_id})
-    docker export $origin_cid -o ${origin_image_tar}
-    docker rm ${origin_cid}
     mkdir -vp ${origin_image_dir}
-    rm -rf ${origin_image_dir}/* && tar -C ${origin_image_dir} -xf ${origin_image_tar}
+    rm -rf ${origin_image_dir}/*
+    docker export $origin_cid | tar -x -C ${origin_image_dir}
+    docker rm ${origin_cid}
     find ${origin_image_dir} -type d -exec chmod 0777 {} \;
     find ${origin_image_dir} -type f -exec chmod 0666 {} \;
 
@@ -103,7 +102,7 @@ build() {
     rm -f "${vt_log}"
 
     # clean temporary files/directories
-    rm -rf "${image_tar}" "${image_dir}" "${origin_image_tar}" "${origin_image_dir}" "${slim_base_path}"
+    rm -rf "${image_dir}" "${origin_image_dir}" "${slim_base_path}"
 
     docker tag ${image_id} "${IMAGENAME}:${VERSION}"
     docker tag ${image_id} "${IMAGENAME}:latest"
